@@ -1,4 +1,4 @@
-use crate::map::{assets::SpawnableAsset, models};
+use crate::map::assets::SpawnableAsset;
 use bevy_procedural_tilemaps::prelude::*;
 
 /// Utility wrapper that ensures model declarations and their asset bindings stay aligned
