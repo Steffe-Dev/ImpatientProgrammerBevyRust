@@ -6,6 +6,8 @@ const WALK_FRAMES: usize = 9; // 9 columns per walking row
 const MOVE_SPEED: f32 = 140.0; // pixels per second
 const ANIM_DT: f32 = 0.1; // seconds per frame (~10 FPS)const TILE_SIZE: u32 = 64;
 
+const GAMEPAD_JITTER: f32 = 0.01;
+
 #[derive(Component)]
 struct Player;
 
@@ -76,6 +78,7 @@ fn spawn_player(
 
 fn move_player(
     input: Res<ButtonInput<KeyCode>>,
+    gamepads: Query<&Gamepad>,
     time: Res<Time>,
     mut player: Query<(&mut Transform, &mut AnimationState), With<Player>>,
 ) {
@@ -95,6 +98,19 @@ fn move_player(
     }
     if input.pressed(KeyCode::ArrowDown) {
         direction.y -= 1.0;
+    }
+
+    if let Some(p1_ready) = gamepads.iter().next() {
+        if let Some(left_stick_x) = p1_ready.get(GamepadAxis::LeftStickX) {
+            if left_stick_x.abs() > GAMEPAD_JITTER {
+                direction.x += left_stick_x;
+            }
+        }
+        if let Some(left_stick_y) = p1_ready.get(GamepadAxis::LeftStickY) {
+            if left_stick_y.abs() > GAMEPAD_JITTER {
+                direction.y += left_stick_y;
+            }
+        }
     }
 
     if direction != Vec2::ZERO {
