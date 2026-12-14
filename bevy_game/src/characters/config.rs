@@ -2,19 +2,6 @@ use bevy::prelude::*;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
-// if let Some(p1_ready) = gamepads.iter().next() {
-//     if let Some(left_stick_x) = p1_ready.get(GamepadAxis::LeftStickX) {
-//         if left_stick_x.abs() > GAMEPAD_JITTER {
-//             direction.x += left_stick_x;
-//         }
-//     }
-//     if let Some(left_stick_y) = p1_ready.get(GamepadAxis::LeftStickY) {
-//         if left_stick_y.abs() > GAMEPAD_JITTER {
-//             direction.y += left_stick_y;
-//         }
-//     }
-// }
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum AnimationType {
     Walk,
@@ -37,7 +24,7 @@ pub struct CharacterEntry {
     pub base_move_speed: f32,
     pub run_speed_multiplier: f32,
     pub texture_path: String,
-    pub tile_size: String,
+    pub tile_size: u32,
     pub atlas_columns: usize,
     pub animations: HashMap<AnimationType, AnimationDefinition>,
 }
